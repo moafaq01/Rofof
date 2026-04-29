@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 
 void main() {
   runApp(
-    // نقوم بتغليف التطبيق بـ MultiProvider لإدارة الحالة (State Management)
+    
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AppState()),
@@ -14,7 +14,7 @@ void main() {
   );
 }
 
-/// الفئة المسؤولة عن الحالة البسيطة للتطبيق.
+
 class AppState extends ChangeNotifier {
   int _cartCount = 0;
   int get cartCount => _cartCount;
@@ -25,7 +25,7 @@ class AppState extends ChangeNotifier {
   }
 }
 
-/// الجذر الأساسي (Root) للتطبيق.
+
 class RofofBookApp extends StatelessWidget {
   const RofofBookApp({super.key});
 
@@ -55,7 +55,7 @@ class MainHomeScreen extends StatefulWidget {
 }
 
 class _MainHomeScreenState extends State<MainHomeScreen> {
-  // قائمة وهمية لإظهار بعض الكتب في الواجهة
+ 
   final List<Map<String, String>> dummyBooks = [
     {
       'title': 'The Clean Coder',
@@ -76,7 +76,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // خلفية التطبيق (Gradients) لإعطاء تأثير جذاب خلف الطبقات الزجاجية
+
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -87,7 +87,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
         ),
         child: Stack(
           children: [
-            // دوائر ملونة في الخلفية لإبراز التصميم الزجاجي
+          
             Positioned(
               top: -50,
               left: -50,
@@ -99,7 +99,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
               child: _buildBlob(const Color(0xFFE84A5F), 250),
             ),
             
-            // المحتوى الرئيسي
+      
             SafeArea(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +138,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     );
   }
 
-  /// أداة دائرة مشعة لرسمها في الخلفية
+ 
   Widget _buildBlob(Color color, double size) {
     return Container(
       width: size,
@@ -158,7 +158,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     );
   }
 
-  /// بناء ترويسة التطبيق العلوية (Header)
+
   Widget _buildHeader(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20.0),
@@ -182,7 +182,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
               ),
             ],
           ),
-          // أيقونة السلة بتأثير زجاجي وبادج (Badge)
+        
           _buildGlassContainer(
             width: 50,
             height: 50,
